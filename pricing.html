@@ -122,6 +122,16 @@ footer .wrap{display:flex;gap:22px;flex-wrap:wrap}footer a:hover{color:var(--gre
 <div class="msg" id="msg" role="alert"></div>
 <button class="btn" id="authBtn" type="submit">Log in</button>
 </form>
+<form id="codeForm" novalidate style="display:none">
+<p style="color:var(--muted);line-height:1.55;font-size:15px" id="codeDesc">We emailed a 6-digit verification code. Enter it to continue — it expires in 10 minutes.</p>
+<label>Verification code<input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="123456" style="letter-spacing:8px;font-size:22px;text-align:center"></label>
+<div class="msg" id="codeMsg" role="alert"></div>
+<button class="btn" id="verifyBtn" type="submit">Verify &amp; continue</button>
+<div style="display:flex;gap:18px;justify-content:center;font-size:14px">
+<button type="button" id="resendBtn" style="background:none;border:none;color:var(--green);font:600 14px Inter,sans-serif;cursor:pointer;padding:4px">Resend code</button>
+<button type="button" id="backBtn" style="background:none;border:none;color:var(--muted);font:600 14px Inter,sans-serif;cursor:pointer;padding:4px">Use a different email</button>
+</div>
+</form>
 </div>
 <div class="msg" id="buyMsg" role="alert" style="margin-top:18px"></div>
 </div></section>
@@ -146,7 +156,7 @@ footer .wrap{display:flex;gap:22px;flex-wrap:wrap}footer a:hover{color:var(--gre
 <script>
 const API='https://zenfocus-api.md-alfishahor999.workers.dev';
 const $=id=>document.getElementById(id);
-let plan='monthly', mode='login', user=null;
+let plan='monthly', mode='login', user=null, pendingAuth=null, resendTimer=null;
 const token=()=>localStorage.getItem('zenfocus_token')||'';
 
 function setPlan(p){
@@ -161,7 +171,8 @@ $('tMonthly').onclick=()=>setPlan('monthly');
 $('tYearly').onclick=()=>setPlan('yearly');
 
 function setMode(m){
-  mode=m;
+  mode=m; pendingAuth=null;
+  $('codeForm').style.display='none'; $('authForm').style.display='grid';
   $('tabLogin').classList.toggle('on',m==='login');
   $('tabSignup').classList.toggle('on',m==='signup');
   $('authBtn').textContent=m==='login'?'Log in':'Create free account';
@@ -215,24 +226,82 @@ async function loadMe(){
   renderUser();
 }
 
+function showCodeMsg(text,ok){
+  const m=$('codeMsg'); m.textContent=text||'';
+  m.className='msg'+(text?(ok?' ok':' err'):'');
+}
+function startResendCooldown(sec){
+  const btn=$('resendBtn'); let left=sec||60;
+  btn.disabled=true; btn.style.opacity=.5;
+  clearInterval(resendTimer);
+  const tick=()=>{ btn.textContent=left>0?'Resend code ('+left+'s)':'Resend code';
+    if(left<=0){btn.disabled=false;btn.style.opacity=1;clearInterval(resendTimer);} left--; };
+  tick(); resendTimer=setInterval(tick,1000);
+}
+function enterCodeStep(data){
+  pendingAuth={email:data.email,purpose:data.purpose};
+  $('authForm').style.display='none';
+  $('codeForm').style.display='grid';
+  $('codeDesc').textContent='We emailed a 6-digit verification code to '+data.email+
+    '. Enter it to '+(data.purpose==='signup'?'create your account':'log in')+
+    ' — it expires in 10 minutes.';
+  $('code').value=''; showCodeMsg('');
+  startResendCooldown(60);
+  setTimeout(()=>$('code').focus(),100);
+}
+function finishAuth(data,wasSignup){
+  localStorage.setItem('zenfocus_token',data.token);
+  user={email:data.email,plan:data.plan,premium_until:data.premium_until};
+  $('password').value=''; pendingAuth=null;
+  $('codeForm').style.display='none'; $('authForm').style.display='grid';
+  renderUser();
+  showBuyMsg(wasSignup?'Account created. Now tap Buy Premium above.':'Logged in. Tap Buy Premium above when ready.',true);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
 $('authForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const email=$('email').value.trim(), password=$('password').value;
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showMsg('Enter a valid email.');return;}
   if(password.length<8){showMsg('Password must be at least 8 characters.');return;}
   const btn=$('authBtn'); btn.disabled=true;
-  btn.textContent=mode==='login'?'Logging in…':'Creating account…';
+  btn.textContent=mode==='login'?'Sending code…':'Sending code…';
   try{
     const data=await api('/api/auth/'+mode,{method:'POST',body:JSON.stringify({email,password})});
-    localStorage.setItem('zenfocus_token',data.token);
-    user={email:data.email,plan:data.plan,premium_until:data.premium_until};
-    $('password').value='';
-    renderUser();
-    showBuyMsg(mode==='signup'?'Account created. Now tap Buy Premium above.':'Logged in. Tap Buy Premium above when ready.',true);
-    window.scrollTo({top:0,behavior:'smooth'});
+    if(data.verification_required){ enterCodeStep(data); }
+    else finishAuth(data,mode==='signup');
   }catch(err){ showMsg(err.message); }
   finally{ btn.disabled=false; btn.textContent=mode==='login'?'Log in':'Create free account'; }
 });
+
+$('codeForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!pendingAuth){setMode(mode);return;}
+  const code=$('code').value.trim();
+  if(!/^\d{6}$/.test(code)){showCodeMsg('Enter the 6-digit code from your email.');return;}
+  const btn=$('verifyBtn'); btn.disabled=true; btn.textContent='Verifying…';
+  try{
+    const data=await api('/api/auth/verify',{method:'POST',
+      body:JSON.stringify({email:pendingAuth.email,purpose:pendingAuth.purpose,code})});
+    finishAuth(data,pendingAuth.purpose==='signup');
+  }catch(err){ showCodeMsg(err.message); }
+  finally{ btn.disabled=false; btn.textContent='Verify & continue'; }
+});
+
+$('resendBtn').onclick=async()=>{
+  if(!pendingAuth)return;
+  const btn=$('resendBtn'); btn.disabled=true;
+  try{
+    await api('/api/auth/resend',{method:'POST',
+      body:JSON.stringify({email:pendingAuth.email,purpose:pendingAuth.purpose})});
+    showCodeMsg('New code sent to '+pendingAuth.email+'.',true);
+    startResendCooldown(60);
+  }catch(err){
+    showCodeMsg(err.message);
+    startResendCooldown(60);
+  }
+};
+$('backBtn').onclick=()=>setMode(mode);
 
 $('logoutBtn').onclick=()=>{
   localStorage.removeItem('zenfocus_token'); user=null;
