@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pricing — ZenFocus Premium · Zenvyq International</title><meta name="description" content="ZenFocus Premium 249 BDT/month via PrantorPay (bKash, Nagad, Rocket). Log in, pay once, Premium on Windows, Android and Chrome."><link rel="icon" href="assets/zenvyq.png"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pricing — Zenvyq Packages · Zenvyq International</title><meta name="description" content="ZenFocus Premium 249 BDT/month via PrantorPay (bKash, Nagad, Rocket). Log in, pay once, Premium on Windows, Android and Chrome."><link rel="icon" href="assets/zenvyq.png"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
 :root{--green:#00B368;--mint:#E9FBF1;--navy:#0B1F2A;--muted:#5b6b73;--line:#e3eee8;--red:#d92d20}
 *{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,sans-serif;color:var(--navy);background:#fff}
 h1,h2,h3{font-family:Poppins,sans-serif;font-weight:600;letter-spacing:-.02em}a{text-decoration:none;color:inherit}
@@ -60,9 +60,9 @@ footer .wrap{display:flex;gap:22px;flex-wrap:wrap}footer a:hover{color:var(--gre
 <header><a href="index.html" style="display:flex;gap:12px;align-items:center"><img src="assets/zenvyq.png" alt="Zenvyq"><strong>Zenvyq</strong></a><nav><a href="index.html#products">Products</a><a href="browser.html">Browser</a><a href="zenfocus.html">ZenFocus</a><a href="pricing.html">Pricing</a></nav></header>
 
 <section class="hero"><div class="wrap">
-<span class="tag">ZenFocus Premium</span>
+<span class="tag">Zenvyq Packages</span>
 <h1>One account. Premium everywhere.</h1>
-<p class="sub">Log in, pay with bKash, Nagad or Rocket through PrantorPay — Premium unlocks on Windows, Android and Chrome. No auto-renew, no card needed.</p>
+<p class="sub">One Zenvyq account for every product. Log in, pay with bKash, Nagad or Rocket through PrantorPay — Premium unlocks on each product in your package. No auto-renew, no card needed.</p>
 <div class="toggle" role="tablist" aria-label="Billing period">
 <button id="tMonthly" class="on" type="button">Monthly</button>
 <button id="tYearly" type="button">Yearly <span class="save">save 16%</span></button>
@@ -97,10 +97,16 @@ footer .wrap{display:flex;gap:22px;flex-wrap:wrap}footer a:hover{color:var(--gre
 </div>
 </div>
 <p class="paynote">Secure checkout by PrantorPay · bKash / Nagad / Rocket · Premium activates automatically after payment</p>
+<div style="max-width:920px;margin:44px auto 0;text-align:left">
+<h2 style="font-size:30px;text-align:center">All packages</h2>
+<p style="color:var(--muted);text-align:center;margin:10px auto 26px;max-width:640px;line-height:1.6">Bundles give Premium on more than one product from the same account — for example ZenDrive + ZenFocus together for 599 BDT/month.</p>
+<div id="pkgGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px">
+<p style="color:var(--muted);text-align:center;grid-column:1/-1">Loading packages…</p></div>
+</div>
 </div></section>
 
 <section class="wrap"><div class="account" id="account">
-<h2>Your ZenFocus account</h2>
+<h2>Your Zenvyq account</h2>
 <p class="desc" id="accountDesc">Log in with the same account you use in the ZenFocus app, then buy Premium above. New here? Create a free account first.</p>
 
 <div class="status" id="statusBox">
@@ -206,9 +212,12 @@ function renderUser(){
   const pill=$('planPill');
   pill.textContent=premium?'Premium':'Free';
   pill.classList.toggle('free',!premium);
-  $('planLine').textContent=premium
-    ?(user.premium_until?'Premium until '+new Date(user.premium_until).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'Premium active')
-    :'Free plan — upgrade to unlock everything.';
+  const ents=user.entitlements?Object.entries(user.entitlements)
+    .filter(([,v])=>v.premium).map(([k,v])=>(PRODUCT_NAMES[k]||k)+
+      (v.until?' until '+new Date(v.until).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'')):[];
+  $('planLine').textContent=ents.length?('Premium: '+ents.join(' · '))
+    :(premium?(user.premium_until?'Premium until '+new Date(user.premium_until).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'Premium active')
+    :'Free plan — choose a package above to unlock Premium.');
 }
 
 async function api(path,opts={}){
@@ -330,6 +339,58 @@ $('buyBtn').onclick=async()=>{
   }
 };
 
+
+const PRODUCT_NAMES={zenfocus:'ZenFocus',zendrive:'ZenDrive',zenvdrop:'Zenvdrop',zentalk:'Zentalk',browser:'Zenvyq Browser',desktop:'Zenvyq Desktop'};
+async function buyPackage(id,btn){
+  if(!user){
+    document.getElementById('account').scrollIntoView({behavior:'smooth'});
+    showMsg('Log in first, then choose a package.');
+    setTimeout(()=>$('email').focus(),500);
+    return;
+  }
+  const old=btn.textContent; btn.disabled=true; btn.textContent='Opening secure checkout…';
+  showBuyMsg('');
+  try{
+    const data=await api('/api/billing/prantorpay/checkout',
+      {method:'POST',body:JSON.stringify({package_id:id})});
+    if(!data.payment_url) throw new Error('Checkout did not return a payment link. Try again.');
+    location.href=data.payment_url;
+  }catch(err){
+    if(/log in/i.test(err.message)){ localStorage.removeItem('zenfocus_token'); user=null; renderUser(); }
+    showBuyMsg(err.message);
+    btn.disabled=false; btn.textContent=old;
+    document.getElementById('account').scrollIntoView({behavior:'smooth'});
+  }
+}
+async function loadPackages(){
+  const grid=$('pkgGrid');
+  try{
+    const data=await api('/api/packages');
+    grid.innerHTML='';
+    data.packages.forEach(pkg=>{
+      const card=document.createElement('div');
+      card.className='plan'+(pkg.products.length>1?' pro':'');
+      const names=pkg.products.map(x=>PRODUCT_NAMES[x]||x);
+      card.innerHTML=(pkg.products.length>1?'<span class="badge">Bundle</span>':'')+
+        '<h2></h2><p class="desc"></p><div class="amount">'+pkg.price_bdt.toLocaleString()+
+        ' <small>BDT</small></div><p class="per">'+pkg.days+' days · one-time payment, no auto-renew</p>'+
+        '<ul>'+names.map(n=>'<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="'+(pkg.products.length>1?'#2ee59d':'#00B368')+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'+n+' Premium</li>').join('')+'</ul>';
+      card.querySelector('h2').textContent=pkg.name;
+      card.querySelector('.desc').textContent=names.join(' + ')+' on one account.';
+      const btn=document.createElement('button');
+      btn.className='btn'+(pkg.products.length>1?'':' ghost');
+      btn.type='button';
+      btn.textContent='Buy — '+pkg.price_bdt.toLocaleString()+' BDT';
+      btn.onclick=()=>buyPackage(pkg.id,btn);
+      card.appendChild(btn);
+      grid.appendChild(card);
+    });
+    if(!data.packages.length) grid.innerHTML='<p style="color:var(--muted);text-align:center;grid-column:1/-1">No packages available right now.</p>';
+  }catch(e){
+    grid.innerHTML='<p style="color:var(--muted);text-align:center;grid-column:1/-1">Packages could not load. Refresh to try again.</p>';
+  }
+}
+loadPackages();
 loadMe();
 </script>
 </body></html>
