@@ -58,6 +58,24 @@ section.pricing .lead{color:var(--muted);line-height:1.65;max-width:700px;margin
 .how .num{width:38px;height:38px;border-radius:50%;background:var(--mint);color:var(--green);font-family:Poppins,sans-serif;font-weight:600;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
 footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:14px}
 @media(max-width:900px){.plans,.grid,.how{grid-template-columns:1fr}.plan .who{min-height:0}}
+.btn:disabled{opacity:.6;cursor:default}
+.modal-bg{position:fixed;inset:0;background:rgba(11,31,42,.55);backdrop-filter:blur(6px);z-index:100;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:28px;padding:36px;width:100%;max-width:430px;max-height:92vh;overflow:auto;box-shadow:0 40px 90px rgba(0,0,0,.3);text-align:left}
+.modal h2{font-size:26px;margin:12px 0 8px}.modal .desc{color:var(--muted);line-height:1.6;font-size:14.5px;margin-bottom:22px}
+.modal .x{float:right;background:#f6fbf8;border:none;width:36px;height:36px;border-radius:50%;font-size:17px;cursor:pointer;color:var(--muted)}
+.tabs{display:flex;background:#f6fbf8;border-radius:999px;padding:5px;margin-bottom:22px}
+.tabs button{flex:1;border:none;background:none;padding:11px;border-radius:999px;font:600 14.5px Inter,sans-serif;color:var(--muted);cursor:pointer}
+.tabs button.on{background:#fff;color:var(--navy);box-shadow:0 4px 14px rgba(11,31,42,.1)}
+.auth-form{display:grid;gap:16px}
+.auth-form label{font-size:13.5px;font-weight:600;display:grid;gap:8px}
+.auth-form input{border:1px solid var(--line);background:#f6fbf8;border-radius:16px;padding:15px 18px;font:500 15px Inter,sans-serif;color:var(--navy);outline:none;width:100%}
+.auth-form input:focus{border-color:var(--green);background:#fff;box-shadow:0 0 0 4px var(--mint)}
+.msg{font-size:14px;line-height:1.5;display:none;border-radius:14px;padding:12px 16px}
+.msg.err{display:block;background:#fff1f1;color:#c62828}.msg.ok{display:block;background:var(--mint);color:#047a49}
+.link-btn{background:none;border:none;color:var(--green);font:600 14px Inter,sans-serif;cursor:pointer;padding:4px}
+.link-btn.muted{color:var(--muted)}.link-btn:disabled{opacity:.5;cursor:default}
+@media(max-width:560px){.modal{padding:28px 22px}}
 @media(max-width:800px){nav a:not(:last-child){display:none}}
 </style>
 </head>
@@ -119,7 +137,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-s
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#2ee59d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>AES-256-GCM encrypted bot token storage</li>
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#2ee59d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlimited streaming, downloads &amp; sharing</li>
       </ul>
-      <a class="btn" href="pricing.html?package=zendrive-pro-yearly">Upgrade to Pro — 300 BDT/yr</a>
+      <button class="btn" type="button" data-buy="zendrive-pro-yearly">Upgrade to Pro — 300 BDT/yr</button>
     </div>
 
     <div class="plan">
@@ -135,7 +153,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-s
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#00B368" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Automatic per-file bot &amp; channel binding</li>
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#00B368" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Priority multi-channel organization &amp; support</li>
       </ul>
-      <a class="btn dark" href="pricing.html?package=zendrive-ultra-yearly">Upgrade to Ultra — 450 BDT/yr</a>
+      <button class="btn dark" type="button" data-buy="zendrive-ultra-yearly">Upgrade to Ultra — 450 BDT/yr</button>
     </div>
   </div>
 
@@ -144,8 +162,9 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-s
       <h3>Want ZenFocus too? Get the Zenvyq Bundle — 299 BDT/month</h3>
       <p>ZenDrive Pro + ZenFocus Premium on the same Zenvyq account, or 2,499 BDT for a full year. One account, Premium everywhere.</p>
     </div>
-    <a class="btn" href="pricing.html?package=bundle-monthly">Get the Bundle</a>
+    <button class="btn" type="button" data-buy="bundle-monthly">Get the Bundle — 299 BDT/mo</button>
   </div>
+<div class="msg" id="buyMsg" role="alert" style="margin-top:16px;text-align:left"></div>
 </div></section>
 
 <div class="wrap"><div class="how">
@@ -155,5 +174,103 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-s
 </div></div>
 
 <footer><div class="wrap">© Zenvyq International · <a href="index.html">HQ</a> · <a href="pricing.html">Pricing</a> · <a href="https://zenvyqbrowser.info.mp/privacy.html">Privacy</a> · <a href="https://zenvyqbrowser.info.mp/terms.html">Terms</a> · <a href="https://zenvyqbrowser.info.mp/refund.html">Refund</a> · <a href="mailto:hello@alfishahor.pro.bd">hello@alfishahor.pro.bd</a></div></footer>
+<div class="modal-bg" id="authModal" role="dialog" aria-modal="true"><div class="modal">
+<button class="x" id="authClose" type="button" aria-label="Close">✕</button>
+<span class="tag">Zenvyq account</span>
+<h2 id="authTitle">Log in to continue</h2>
+<p class="desc">One account for ZenDrive, ZenFocus and every Zenvyq product. After the 6-digit code, we take you straight to secure payment.</p>
+<div class="tabs"><button id="tabLogin" class="on" type="button">Log in</button><button id="tabSignup" type="button">Create account</button></div>
+<form id="authForm" class="auth-form" novalidate>
+<label>Email<input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+<label>Password<input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" required></label>
+<div class="msg" id="msg" role="alert"></div>
+<button class="btn" id="authBtn" type="submit" style="width:100%;padding:16px">Log in</button>
+</form>
+<form id="codeForm" class="auth-form" novalidate style="display:none">
+<p style="color:var(--muted);line-height:1.55;font-size:15px" id="codeDesc"></p>
+<label>Verification code<input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="123456" style="letter-spacing:8px;font-size:22px;text-align:center"></label>
+<div class="msg" id="codeMsg" role="alert"></div>
+<button class="btn" id="verifyBtn" type="submit" style="width:100%;padding:16px">Verify &amp; pay</button>
+<div style="display:flex;gap:18px;justify-content:center">
+<button type="button" id="resendBtn" class="link-btn">Resend code</button>
+<button type="button" id="backBtn" class="link-btn muted">Use a different email</button>
+</div>
+</form>
+</div></div>
+<script>
+const API='https://zenfocus-api.md-alfishahor999.workers.dev';
+const $=id=>document.getElementById(id);
+let mode='login',pendingAuth=null,pendingPackage=null,checkoutBusy=false,resendTimer=null;
+const token=()=>localStorage.getItem('zenfocus_token')||'';
+async function api(path,opts={}){
+  const r=await fetch(API+path,{...opts,headers:{'content-type':'application/json',
+    ...(token()?{authorization:'Bearer '+token()}:{}),...(opts.headers||{})}});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(data.error||'Something went wrong. Try again.');
+  return data;
+}
+function openAuth(){$('authModal').classList.add('open');setTimeout(()=>$('email').focus(),80);}
+function closeAuth(){$('authModal').classList.remove('open');$('password').value='';}
+$('authClose').onclick=closeAuth;
+$('authModal').addEventListener('click',e=>{if(e.target===$('authModal'))closeAuth();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAuth();});
+function setMode(m){mode=m;pendingAuth=null;
+  $('codeForm').style.display='none';$('authForm').style.display='grid';
+  $('tabLogin').classList.toggle('on',m==='login');$('tabSignup').classList.toggle('on',m==='signup');
+  $('authBtn').textContent=m==='login'?'Log in':'Create free account';
+  $('authTitle').textContent=m==='login'?'Log in to continue':'Create your account';
+  $('password').autocomplete=m==='login'?'current-password':'new-password';showMsg('');}
+$('tabLogin').onclick=()=>setMode('login');$('tabSignup').onclick=()=>setMode('signup');
+function showMsg(t,ok){const m=$('msg');m.textContent=t||'';m.className='msg'+(t?(ok?' ok':' err'):'');}
+function showCodeMsg(t,ok){const m=$('codeMsg');m.textContent=t||'';m.className='msg'+(t?(ok?' ok':' err'):'');}
+function showBuyError(t){const m=$('buyMsg');m.textContent=t||'';m.className='msg'+(t?' err':'');if(t)m.scrollIntoView({behavior:'smooth',block:'center'});}
+function startResendCooldown(sec){const btn=$('resendBtn');let left=sec||60;btn.disabled=true;clearInterval(resendTimer);
+  const tick=()=>{btn.textContent=left>0?'Resend code ('+left+'s)':'Resend code';
+    if(left<=0){btn.disabled=false;clearInterval(resendTimer);}left--;};tick();resendTimer=setInterval(tick,1000);}
+function enterCodeStep(data){pendingAuth={email:data.email,purpose:data.purpose};
+  $('authForm').style.display='none';$('codeForm').style.display='grid';
+  $('codeDesc').textContent='We emailed a 6-digit verification code to '+data.email+'. Enter it to '+(data.purpose==='signup'?'create your account':'log in')+' — it expires in 10 minutes.';
+  $('code').value='';showCodeMsg('');startResendCooldown(60);setTimeout(()=>$('code').focus(),100);}
+async function finishAuth(data){localStorage.setItem('zenfocus_token',data.token);
+  $('password').value='';pendingAuth=null;closeAuth();
+  if(pendingPackage){const id=pendingPackage;pendingPackage=null;directBuy(id,null);}}
+async function directBuy(id,btn){
+  if(checkoutBusy)return;
+  if(!token()){pendingPackage=id;openAuth();return;}
+  checkoutBusy=true;const old=btn?btn.textContent:'';
+  if(btn){btn.disabled=true;btn.textContent='Opening secure checkout…';}
+  showBuyError('');
+  try{const data=await api('/api/billing/prantorpay/checkout',{method:'POST',body:JSON.stringify({package_id:id})});
+    if(!data.payment_url)throw new Error('Checkout did not return a payment link. Try again.');
+    location.href=data.payment_url;
+  }catch(err){checkoutBusy=false;
+    if(/log in/i.test(err.message)){localStorage.removeItem('zenfocus_token');pendingPackage=id;openAuth();}
+    showBuyError(err.message);if(btn){btn.disabled=false;btn.textContent=old;}}
+}
+document.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',()=>directBuy(b.dataset.buy,b)));
+$('authForm').addEventListener('submit',async e=>{e.preventDefault();
+  const email=$('email').value.trim(),password=$('password').value;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showMsg('Enter a valid email.');return;}
+  if(password.length<8){showMsg('Password must be at least 8 characters.');return;}
+  const btn=$('authBtn');btn.disabled=true;btn.textContent='Sending code…';
+  try{const data=await api('/api/auth/'+mode,{method:'POST',body:JSON.stringify({email,password})});
+    if(data.verification_required)enterCodeStep(data);else await finishAuth(data);
+  }catch(err){showMsg(err.message);}
+  finally{btn.disabled=false;btn.textContent=mode==='login'?'Log in':'Create free account';}});
+$('codeForm').addEventListener('submit',async e=>{e.preventDefault();
+  if(!pendingAuth){setMode(mode);return;}
+  const code=$('code').value.trim();
+  if(!/^\d{6}$/.test(code)){showCodeMsg('Enter the 6-digit code from your email.');return;}
+  const btn=$('verifyBtn');btn.disabled=true;btn.textContent='Verifying…';
+  try{const data=await api('/api/auth/verify',{method:'POST',body:JSON.stringify({email:pendingAuth.email,purpose:pendingAuth.purpose,code})});
+    await finishAuth(data);
+  }catch(err){showCodeMsg(err.message);}
+  finally{btn.disabled=false;btn.textContent='Verify & pay';}});
+$('resendBtn').onclick=async()=>{if(!pendingAuth)return;$('resendBtn').disabled=true;
+  try{await api('/api/auth/resend',{method:'POST',body:JSON.stringify({email:pendingAuth.email,purpose:pendingAuth.purpose})});
+    showCodeMsg('New code sent to '+pendingAuth.email+'.',true);
+  }catch(err){showCodeMsg(err.message);}startResendCooldown(60);};
+$('backBtn').onclick=()=>setMode(mode);
+</script>
 </body>
 </html>

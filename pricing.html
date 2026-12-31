@@ -165,7 +165,7 @@ footer .wrap{display:flex;gap:22px;flex-wrap:wrap}footer a:hover{color:var(--gre
 <script>
 const API='https://zenfocus-api.md-alfishahor999.workers.dev';
 const $=id=>document.getElementById(id);
-let plan='monthly', mode='login', user=null, pendingAuth=null, resendTimer=null;
+let plan='monthly', mode='login', user=null, pendingAuth=null, resendTimer=null, checkoutBusy=false;
 const token=()=>localStorage.getItem('zenfocus_token')||'';
 
 function setPlan(p){
@@ -195,6 +195,7 @@ function showMsg(text,ok){
   const m=$('msg'); m.textContent=text||'';
   m.className='msg'+(text?(ok?' ok':' err'):'');
 }
+function showBuyErrorSafe(text){showBuyMsg(text);}
 function showBuyMsg(text,ok){
   const m=$('buyMsg'); m.textContent=text||'';
   m.className='msg'+(text?(ok?' ok':' err'):'');
@@ -267,6 +268,8 @@ function finishAuth(data,wasSignup){
   $('password').value=''; pendingAuth=null;
   $('codeForm').style.display='none'; $('authForm').style.display='grid';
   renderUser();
+  const want=new URLSearchParams(location.search).get('package');
+  if(want){ showBuyMsg('Logged in. Opening secure checkout…',true); buyPackage(want,null); return; }
   showBuyMsg(wasSignup?'Account created. Now tap Buy Premium above.':'Logged in. Tap Buy Premium above when ready.',true);
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -327,6 +330,7 @@ $('buyBtn').onclick=async()=>{
     setTimeout(()=>$('email').focus(),500);
     return;
   }
+  if(checkoutBusy)return; checkoutBusy=true;
   const btn=$('buyBtn'); btn.disabled=true; btn.textContent='Opening secure checkout…';
   showBuyMsg('');
   try{
@@ -336,7 +340,7 @@ $('buyBtn').onclick=async()=>{
     location.href=data.payment_url;
   }catch(err){
     if(/log in/i.test(err.message)){ localStorage.removeItem('zenfocus_token'); user=null; renderUser(); }
-    showBuyMsg(err.message);
+    showBuyMsg(err.message); checkoutBusy=false;
     btn.disabled=false; setPlan(plan);
     document.getElementById('account').scrollIntoView({behavior:'smooth'});
   }
@@ -345,13 +349,15 @@ $('buyBtn').onclick=async()=>{
 
 const PRODUCT_NAMES={zenfocus:'ZenFocus',zendrive:'ZenDrive',zenvdrop:'Zenvdrop',zentalk:'Zentalk',browser:'Zenvyq Browser',desktop:'Zenvyq Desktop'};
 async function buyPackage(id,btn){
+  if(checkoutBusy)return;
   if(!user){
     document.getElementById('account').scrollIntoView({behavior:'smooth'});
     showMsg('Log in first, then choose a package.');
     setTimeout(()=>$('email').focus(),500);
     return;
   }
-  const old=btn.textContent; btn.disabled=true; btn.textContent='Opening secure checkout…';
+  checkoutBusy=true;
+  const old=btn?btn.textContent:''; if(btn){btn.disabled=true;btn.textContent='Opening secure checkout…';}
   showBuyMsg('');
   try{
     const data=await api('/api/billing/prantorpay/checkout',
@@ -360,8 +366,8 @@ async function buyPackage(id,btn){
     location.href=data.payment_url;
   }catch(err){
     if(/log in/i.test(err.message)){ localStorage.removeItem('zenfocus_token'); user=null; renderUser(); }
-    showBuyMsg(err.message);
-    btn.disabled=false; btn.textContent=old;
+    showBuyErrorSafe(err.message); checkoutBusy=false;
+    if(btn){btn.disabled=false;btn.textContent=old;}
     document.getElementById('account').scrollIntoView({behavior:'smooth'});
   }
 }
@@ -404,7 +410,7 @@ async function loadPackages(){
       if(el){
         el.style.outline='3px solid #00B368'; el.style.outlineOffset='4px';
         setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),150);
-        if(!user) showBuyMsg('Log in with your Zenvyq account, then tap Buy on the highlighted package.');
+        if(!user) showBuyMsg('Log in with your Zenvyq account — after the 6-digit code we take you straight to secure payment for the highlighted package.'); else showBuyMsg('Tap Buy on the highlighted package to go straight to secure payment.',true);
       }
     }
   }catch(e){
