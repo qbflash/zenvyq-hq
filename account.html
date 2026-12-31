@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Account — Zenvyq International</title>
+<meta name="description" content="Your Zenvyq account: ZenDrive, ZenFocus and every Zenvyq product Premium status, expiry dates and one-tap renewal.">
+<link rel="icon" href="assets/zenvyq.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#00B368;--green2:#00d07f;--mint:#E9FBF1;--navy:#0B1F2A;--muted:#5b6b73;--line:#e3eee8;--soft:#f6fbf8}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--navy);background:#fff;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;font-weight:600;letter-spacing:-.02em}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1180px;margin:auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;padding:14px 26px;border-radius:999px;font:600 15px Inter,sans-serif;transition:.2s;border:none;cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,179,104,.3)}
+.btn.dark{background:var(--navy)}.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.sm{padding:10px 18px;font-size:14px}.btn:disabled{opacity:.6;cursor:default;transform:none;box-shadow:none}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.14em;background:var(--mint);padding:7px 14px;border-radius:999px}
+header{position:sticky;top:14px;z-index:50;margin:14px auto 0;max-width:1180px;width:calc(100% - 32px);background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:999px;padding:10px 12px 10px 20px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 34px rgba(11,31,42,.07)}
+header img{width:36px;height:36px;border-radius:10px}
+header .brand{font-family:Poppins;font-weight:600;font-size:18px}
+header .brand small{display:block;font-family:Inter;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+nav{margin-left:auto;display:flex;align-items:center;gap:24px;font-size:14.5px;font-weight:500}
+nav a:hover{color:var(--green)}nav a.on{color:var(--green);font-weight:700}
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 480px at 85% -10%,#c9f5de 0,transparent 60%),radial-gradient(700px 420px at -10% 20%,var(--mint) 0,transparent 55%),#fff}
+.hero .wrap{padding:72px 24px 30px;text-align:center}
+.hero h1{font-size:clamp(38px,5.6vw,64px);line-height:1.05;margin:20px auto 16px;max-width:820px}
+.hero h1 .grad{background:linear-gradient(92deg,var(--green),#00c2a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{color:var(--muted);font-size:18px;line-height:1.65;max-width:680px;margin:0 auto}
+section{padding:44px 0 80px}
+.hero-card{background:linear-gradient(140deg,#06382a,var(--navy) 70%);color:#fff;border-radius:36px;padding:48px;display:flex;gap:28px;align-items:center;flex-wrap:wrap;box-shadow:0 34px 80px rgba(11,31,42,.22)}
+.hero-card .av{width:92px;height:92px;border-radius:50%;background:linear-gradient(140deg,var(--green),#00c2a8);display:grid;place-items:center;font-family:Poppins;font-weight:600;font-size:40px;flex:none;box-shadow:0 18px 40px rgba(0,179,104,.4)}
+.hero-card .who{min-width:220px;flex:1}
+.hero-card h2{font-size:clamp(24px,3.4vw,34px);word-break:break-all}
+.hero-card .line{color:#b9cdd4;line-height:1.65;margin-top:8px;font-size:15.5px;max-width:560px}
+.hero-card .actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-card .btn.ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.22)}
+.sec-head{margin:56px 0 26px}
+.sec-head h2{font-size:clamp(26px,3.6vw,38px);margin:14px 0 10px}
+.sec-head p{color:var(--muted);font-size:16px;line-height:1.65;max-width:640px}
+.ent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ent{background:#fff;border:1px solid var(--line);border-radius:26px;padding:28px;display:flex;flex-direction:column;transition:.25s}
+.ent:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(11,31,42,.1);border-color:#bfe9d4}
+.ent .ic{width:54px;height:54px;border-radius:16px;background:var(--mint);display:grid;place-items:center;margin-bottom:18px}
+.ent h3{font-size:20px;margin-bottom:8px}
+.ent .st{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.ent .st.on{color:#047a49}
+.ent .until{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.55}
+.ent .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:22px}
+.buy-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.buy{background:linear-gradient(160deg,var(--mint),#fff);border:1px solid var(--line);border-radius:26px;padding:28px;display:flex;flex-direction:column}
+.buy h3{font-size:19px;margin-bottom:8px}
+.buy p{color:var(--muted);font-size:14px;line-height:1.6}
+.buy .amt{font-family:Poppins;font-weight:600;font-size:34px;margin:16px 0 4px}
+.buy .amt small{font-size:14px;color:var(--muted);font-family:Inter;font-weight:500}
+.buy .btn{margin-top:auto}
+.login-wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;background:linear-gradient(140deg,var(--mint),#fff);border:1px solid var(--line);border-radius:36px;padding:52px}
+.login-wrap h2{font-size:clamp(28px,3.8vw,42px);line-height:1.14;margin:16px 0 14px}
+.login-wrap .lead{color:var(--muted);line-height:1.7;font-size:16.5px}
+.feat{list-style:none;display:grid;gap:13px;margin-top:28px}
+.feat li{display:flex;gap:12px;font-size:15.5px;font-weight:500;line-height:1.5}
+.feat svg{flex:none;margin-top:2px}
+.login-card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:36px;box-shadow:0 30px 70px rgba(11,31,42,.12)}
+.login-card h3{font-size:24px;margin-bottom:8px}
+.login-card .desc{color:var(--muted);line-height:1.6;font-size:14.5px;margin-bottom:22px}
+.tabs{display:flex;background:var(--soft);border-radius:999px;padding:5px;margin-bottom:22px}
+.tabs button{flex:1;border:none;background:none;padding:11px;border-radius:999px;font:600 14.5px Inter,sans-serif;color:var(--muted);cursor:pointer}
+.tabs button.on{background:#fff;color:var(--navy);box-shadow:0 4px 14px rgba(11,31,42,.1)}
+.auth-form{display:grid;gap:16px}
+.auth-form label{font-size:13.5px;font-weight:600;display:grid;gap:8px}
+.auth-form input{border:1px solid var(--line);background:var(--soft);border-radius:16px;padding:15px 18px;font:500 15px Inter,sans-serif;color:var(--navy);outline:none;width:100%}
+.auth-form input:focus{border-color:var(--green);background:#fff;box-shadow:0 0 0 4px var(--mint)}
+.msg{font-size:14px;line-height:1.5;display:none;border-radius:14px;padding:12px 16px}
+.msg.err{display:block;background:#fff1f1;color:#c62828}.msg.ok{display:block;background:var(--mint);color:#047a49}
+.link-btn{background:none;border:none;color:var(--green);font:600 14px Inter,sans-serif;cursor:pointer;padding:4px}
+.link-btn.muted{color:var(--muted)}.link-btn:disabled{opacity:.5;cursor:default}
+footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;gap:22px;flex-wrap:wrap}footer a:hover{color:var(--green)}
+@media(max-width:1000px){.buy-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.ent-grid{grid-template-columns:1fr 1fr}.login-wrap{grid-template-columns:1fr;padding:36px 26px}.hero-card{padding:36px 26px}nav a:not(.on):not(.btn){display:none}header .brand small{display:none}}
+@media(max-width:560px){.ent-grid,.buy-grid{grid-template-columns:1fr}.login-card{padding:28px 22px}.hero-card .av{width:72px;height:72px;font-size:32px}}
+</style></head><body>
+
+<header><a href="index.html" style="display:flex;gap:12px;align-items:center"><img src="assets/zenvyq.png" alt="Zenvyq logo"><span class="brand">Zenvyq<small>International · HQ</small></span></a>
+<nav><a href="index.html#products">Products</a><a href="browser.html">Browser</a><a href="zenfocus.html">ZenFocus</a><a href="zendrive.html">ZenDrive</a><a href="pricing.html">Pricing</a><a class="on" href="account.html">Account</a></nav></header>
+
+<div class="hero"><div class="wrap">
+<span class="tag">One Zenvyq account</span>
+<h1>Your account,<br><span class="grad">every product.</span></h1>
+<p class="sub">ZenDrive, ZenFocus and the whole Zenvyq family on one account — see your Premium status, expiry dates, and renew in one tap.</p>
+</div></div>
+
+<section><div class="wrap">
+
+<div id="loggedOut">
+<div class="login-wrap">
+<div>
+<span class="tag">Welcome</span>
+<h2>Log in once.<br>Everything unlocks.</h2>
+<p class="lead">The same account works in ZenDrive, ZenFocus and on this HQ. Buy a package here and Premium activates automatically on every product with your email.</p>
+<ul class="feat">
+<li><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#fff"/><path d="M6 10.5l2.5 2.5L14 7.5" stroke="#00B368" stroke-width="2" fill="none" stroke-linecap="round"/></svg>ZenDrive Pro &amp; Ultra activate automatically after payment</li>
+<li><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#fff"/><path d="M6 10.5l2.5 2.5L14 7.5" stroke="#00B368" stroke-width="2" fill="none" stroke-linecap="round"/></svg>ZenFocus Premium on Windows, Android &amp; Chrome</li>
+<li><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#fff"/><path d="M6 10.5l2.5 2.5L14 7.5" stroke="#00B368" stroke-width="2" fill="none" stroke-linecap="round"/></svg>6-digit email code on every login — no one else gets in</li>
+<li><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#fff"/><path d="M6 10.5l2.5 2.5L14 7.5" stroke="#00B368" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Pay local with bKash, Nagad or Rocket — no auto-renew</li>
+</ul>
+</div>
+<div class="login-card" id="loginCard">
+<h3 id="authTitle">Welcome back</h3>
+<p class="desc">We email a 6-digit code to verify it is you.</p>
+<div class="tabs"><button id="tabLogin" class="on" type="button">Log in</button><button id="tabSignup" type="button">Create account</button></div>
+<form id="authForm" class="auth-form" novalidate>
+<label>Email<input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+<label>Password<input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" required></label>
+<div class="msg" id="msg" role="alert"></div>
+<button class="btn" id="authBtn" type="submit" style="padding:16px">Log in</button>
+</form>
+<form id="codeForm" class="auth-form" novalidate style="display:none">
+<p style="color:var(--muted);line-height:1.55;font-size:15px" id="codeDesc"></p>
+<label>Verification code<input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="123456" style="letter-spacing:8px;font-size:22px;text-align:center"></label>
+<div class="msg" id="codeMsg" role="alert"></div>
+<button class="btn" id="verifyBtn" type="submit" style="padding:16px">Verify &amp; continue</button>
+<div style="display:flex;gap:18px;justify-content:center">
+<button type="button" id="resendBtn" class="link-btn">Resend code</button>
+<button type="button" id="backBtn" class="link-btn muted">Use a different email</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+
+<div id="loggedIn" style="display:none">
+<div class="hero-card">
+<div class="av" id="heroAv">Z</div>
+<div class="who">
+<span class="tag">Zenvyq account</span>
+<h2 id="heroEmail" style="margin-top:12px"></h2>
+<p class="line" id="heroLine">Premium activates automatically on every product with this email.</p>
+</div>
+<div class="actions">
+<a class="btn" href="https://zen-drive.vercel.app">Open ZenDrive</a>
+<a class="btn ghost" href="pricing.html">All packages</a>
+<button class="btn ghost" id="logoutBtn" type="button">Log out</button>
+</div>
+</div>
+
+<div class="sec-head"><span class="tag">Your products</span>
+<h2>Premium status</h2>
+<p>Every Zenvyq product on this account. Buying again adds time on top of what you already have.</p></div>
+<div class="ent-grid" id="entGrid"></div>
+
+<div class="sec-head"><span class="tag">Buy / Renew</span>
+<h2>One tap to secure payment</h2>
+<p>Logged in already — tap a package and go straight to PrantorPay checkout with bKash, Nagad or Rocket.</p></div>
+<div class="msg" id="buyMsg" role="alert" style="margin-bottom:18px"></div>
+<div class="buy-grid">
+<div class="buy"><h3>ZenDrive Pro</h3><p>2 Telegram bots &amp; 2 private channels.</p><div class="amt">300 <small>BDT / year</small></div><button class="btn" type="button" data-buy="zendrive-pro-yearly">Buy / Renew Pro</button></div>
+<div class="buy"><h3>ZenDrive Ultra</h3><p>3 Telegram bots &amp; 3 private channels.</p><div class="amt">450 <small>BDT / year</small></div><button class="btn dark" type="button" data-buy="zendrive-ultra-yearly">Buy / Renew Ultra</button></div>
+<div class="buy"><h3>Zenvyq Bundle</h3><p>ZenDrive Pro + ZenFocus Premium together.</p><div class="amt">299 <small>BDT / month</small></div><button class="btn" type="button" data-buy="bundle-monthly">Buy / Renew Bundle</button></div>
+<div class="buy"><h3>ZenFocus Premium</h3><p>Unlimited blocking, Family Safe, sync.</p><div class="amt">249 <small>BDT / month</small></div><button class="btn" type="button" data-buy="zenfocus-monthly">Buy / Renew Premium</button></div>
+</div>
+</div>
+
+</div></section>
+
+<footer><div class="wrap">
+<span>© Zenvyq International</span>
+<a href="index.html">Home</a><a href="pricing.html">Pricing</a><a href="zendrive.html">ZenDrive</a><a href="zenfocus.html">ZenFocus</a>
+<a href="https://zenvyqbrowser.info.mp/privacy.html">Privacy</a>
+<a href="https://zenvyqbrowser.info.mp/terms.html">Terms</a>
+<a href="https://zenvyqbrowser.info.mp/refund.html">Refund</a>
+<a href="mailto:hello@alfishahor.pro.bd">hello@alfishahor.pro.bd</a>
+</div></footer>
+
+<script>
+const API='https://zenfocus-api.md-alfishahor999.workers.dev';
+const $=id=>document.getElementById(id);
+let mode='login', user=null, pendingAuth=null, pendingPackage=null, checkoutBusy=false, resendTimer=null;
+const token=()=>localStorage.getItem('zenfocus_token')||'';
+const PRODUCTS=[
+ {key:'zendrive',name:'ZenDrive',open:'https://zen-drive.vercel.app',openLabel:'Open ZenDrive'},
+ {key:'zenfocus',name:'ZenFocus',open:'zenfocus.html',openLabel:'Get ZenFocus'},
+ {key:'browser',name:'Zenvyq Browser',open:'browser.html',openLabel:'Download'},
+ {key:'zenvdrop',name:'Zenvdrop',open:'https://www.zenvdrop.asf.run/',openLabel:'Open Zenvdrop'},
+ {key:'zentalk',name:'Zentalk',open:'https://zentalk.md-alfishahor999.workers.dev/',openLabel:'Open Zentalk'},
+ {key:'desktop',name:'Zenvyq Desktop',open:'desktop.html',openLabel:'See Desktop'}
+];
+async function api(path,opts={}){
+  const r=await fetch(API+path,{...opts,headers:{'content-type':'application/json',
+    ...(token()?{authorization:'Bearer '+token()}:{}),...(opts.headers||{})}});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(data.error||'Something went wrong. Try again.');
+  return data;
+}
+function fmtDate(v){return v?new Date(v).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';}
+function renderUser(){
+  const loggedIn=!!user;
+  $('loggedOut').style.display=loggedIn?'none':'block';
+  $('loggedIn').style.display=loggedIn?'block':'none';
+  if(!loggedIn)return;
+  $('heroEmail').textContent=user.email;
+  $('heroAv').textContent=(user.email[0]||'Z').toUpperCase();
+  const active=PRODUCTS.filter(p=>{
+    const v=(user.entitlements&&user.entitlements[p.key])||{};
+    return v.premium||(p.key==='zenfocus'&&user.plan==='premium');
+  }).length;
+  $('heroLine').textContent=active
+    ?('Premium active on '+active+' product'+(active>1?'s':'')+'. It unlocks automatically everywhere you sign in with this email.')
+    :'Free account — pick a package below and Premium activates automatically with this email.';
+  const grid=$('entGrid'); grid.innerHTML='';
+  PRODUCTS.forEach(p=>{
+    const v=(user.entitlements&&user.entitlements[p.key])||{};
+    const premium=!!v.premium||(p.key==='zenfocus'&&user.plan==='premium');
+    const tier=v.tier==='ultra'?'Ultra':v.tier==='pro'?'Pro':null;
+    const until=v.until||(p.key==='zenfocus'?user.premium_until:null);
+    const card=document.createElement('div'); card.className='ent';
+    const ic=document.createElement('div'); ic.className='ic';
+    ic.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00B368" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>';
+    const name=document.createElement('h3'); name.textContent=p.name;
+    const st=document.createElement('div'); st.className='st'+(premium?' on':'');
+    st.textContent=premium?((tier?tier+' · ':'')+'Premium active'):'Free';
+    const un=document.createElement('div'); un.className='until';
+    un.textContent=premium&&until?('Active until '+fmtDate(until)+'. Renewing adds time on top.')
+      :(premium?'Premium is active on this account.':'Free plan — upgrade any time below.');
+    const row=document.createElement('div'); row.className='row';
+    const open=document.createElement('a'); open.className='btn ghost sm'; open.href=p.open; open.textContent=p.openLabel;
+    row.append(open);
+    if(p.key==='zendrive'||p.key==='zenfocus'){
+      const buy=document.createElement('button'); buy.type='button'; buy.className='btn sm';
+      buy.textContent=premium?'Renew':'Buy Premium';
+      buy.onclick=()=>directBuy(p.key==='zendrive'?(tier==='Ultra'?'zendrive-ultra-yearly':'zendrive-pro-yearly'):'zenfocus-monthly',buy);
+      row.append(buy);
+    }
+    card.append(ic,name,st,un,row);
+    grid.append(card);
+  });
+}
+async function loadMe(){
+  if(!token()){renderUser();return;}
+  try{ user=await api('/api/me'); }
+  catch(e){ localStorage.removeItem('zenfocus_token'); user=null; }
+  renderUser();
+}
+function setMode(m){
+  mode=m; pendingAuth=null;
+  $('codeForm').style.display='none'; $('authForm').style.display='grid';
+  $('tabLogin').classList.toggle('on',m==='login');
+  $('tabSignup').classList.toggle('on',m==='signup');
+  $('authBtn').textContent=m==='login'?'Log in':'Create free account';
+  $('authTitle').textContent=m==='login'?'Welcome back':'Create your account';
+  $('password').autocomplete=m==='login'?'current-password':'new-password';
+  showMsg('');
+}
+$('tabLogin').onclick=()=>setMode('login');
+$('tabSignup').onclick=()=>setMode('signup');
+function showMsg(t,ok){const m=$('msg');m.textContent=t||'';m.className='msg'+(t?(ok?' ok':' err'):'');}
+function showCodeMsg(t,ok){const m=$('codeMsg');m.textContent=t||'';m.className='msg'+(t?(ok?' ok':' err'):'');}
+function showBuyError(t){const m=$('buyMsg');m.textContent=t||'';m.className='msg'+(t?' err':'');}
+function startResendCooldown(sec){
+  const btn=$('resendBtn'); let left=sec||60;
+  btn.disabled=true; clearInterval(resendTimer);
+  const tick=()=>{btn.textContent=left>0?'Resend code ('+left+'s)':'Resend code';
+    if(left<=0){btn.disabled=false;clearInterval(resendTimer);} left--;};
+  tick(); resendTimer=setInterval(tick,1000);
+}
+function enterCodeStep(data){
+  pendingAuth={email:data.email,purpose:data.purpose};
+  $('authForm').style.display='none'; $('codeForm').style.display='grid';
+  $('codeDesc').textContent='We emailed a 6-digit verification code to '+data.email+
+    '. Enter it to '+(data.purpose==='signup'?'create your account':'log in')+' — it expires in 10 minutes.';
+  $('code').value=''; showCodeMsg(''); startResendCooldown(60);
+  setTimeout(()=>$('code').focus(),100);
+}
+async function finishAuth(data){
+  localStorage.setItem('zenfocus_token',data.token);
+  $('password').value=''; pendingAuth=null;
+  $('codeForm').style.display='none'; $('authForm').style.display='grid';
+  await loadMe();
+  if(pendingPackage){const id=pendingPackage;pendingPackage=null;directBuy(id,null);}
+}
+async function directBuy(id,btn){
+  if(checkoutBusy)return;
+  if(!user){
+    pendingPackage=id;
+    $('loginCard').scrollIntoView({behavior:'smooth',block:'center'});
+    showMsg('Log in first — after the 6-digit code we take you straight to secure payment.');
+    setTimeout(()=>$('email').focus(),500);
+    return;
+  }
+  checkoutBusy=true;
+  const old=btn?btn.textContent:'';
+  if(btn){btn.disabled=true;btn.textContent='Opening secure checkout…';}
+  showBuyError('');
+  try{
+    const data=await api('/api/billing/prantorpay/checkout',
+      {method:'POST',body:JSON.stringify({package_id:id})});
+    if(!data.payment_url) throw new Error('Checkout did not return a payment link. Try again.');
+    location.href=data.payment_url;
+  }catch(err){
+    checkoutBusy=false;
+    if(/log in/i.test(err.message)){localStorage.removeItem('zenfocus_token');user=null;renderUser();pendingPackage=id;
+      $('loginCard').scrollIntoView({behavior:'smooth',block:'center'});}
+    showBuyError(err.message); showMsg(err.message);
+    if(btn){btn.disabled=false;btn.textContent=old;}
+  }
+}
+document.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',()=>directBuy(b.dataset.buy,b)));
+$('authForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const email=$('email').value.trim(), password=$('password').value;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showMsg('Enter a valid email.');return;}
+  if(password.length<8){showMsg('Password must be at least 8 characters.');return;}
+  const btn=$('authBtn'); btn.disabled=true; btn.textContent='Sending code…';
+  try{
+    const data=await api('/api/auth/'+mode,{method:'POST',body:JSON.stringify({email,password})});
+    if(data.verification_required) enterCodeStep(data); else await finishAuth(data);
+  }catch(err){ showMsg(err.message); }
+  finally{ btn.disabled=false; btn.textContent=mode==='login'?'Log in':'Create free account'; }
+});
+$('codeForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!pendingAuth){setMode(mode);return;}
+  const code=$('code').value.trim();
+  if(!/^\d{6}$/.test(code)){showCodeMsg('Enter the 6-digit code from your email.');return;}
+  const btn=$('verifyBtn'); btn.disabled=true; btn.textContent='Verifying…';
+  try{
+    const data=await api('/api/auth/verify',{method:'POST',
+      body:JSON.stringify({email:pendingAuth.email,purpose:pendingAuth.purpose,code})});
+    await finishAuth(data);
+  }catch(err){ showCodeMsg(err.message); }
+  finally{ btn.disabled=false; btn.textContent='Verify & continue'; }
+});
+$('resendBtn').onclick=async()=>{
+  if(!pendingAuth)return;
+  $('resendBtn').disabled=true;
+  try{
+    await api('/api/auth/resend',{method:'POST',
+      body:JSON.stringify({email:pendingAuth.email,purpose:pendingAuth.purpose})});
+    showCodeMsg('New code sent to '+pendingAuth.email+'.',true);
+  }catch(err){ showCodeMsg(err.message); }
+  startResendCooldown(60);
+};
+$('backBtn').onclick=()=>setMode(mode);
+$('logoutBtn').onclick=()=>{
+  localStorage.removeItem('zenfocus_token'); user=null; renderUser();
+  window.scrollTo({top:0,behavior:'smooth'});
+};
+loadMe();
+</script></body></html>
