@@ -22,6 +22,9 @@ h1{font-size:clamp(38px,5.5vw,62px);line-height:1.05;margin:20px auto;max-width:
 .amount{font-family:Poppins,sans-serif;font-weight:600;font-size:52px;line-height:1}
 .amount small{font-size:16px;font-weight:500;color:var(--muted)}.plan.pro .amount small{color:rgba(255,255,255,.7)}
 .per{color:var(--muted);font-size:14px;margin:8px 0 24px}.plan.pro .per{color:rgba(255,255,255,.7)}
+#pkgGrid .amount{font-size:42px}.compare{font-size:20px;color:#98a8b0;text-decoration:line-through;margin-left:10px;font-family:Poppins,sans-serif}
+.plan{position:relative}.savepill{display:inline-block;background:var(--mint);color:#05603a;font-size:12px;font-weight:700;border-radius:999px;padding:4px 11px;margin-left:8px;vertical-align:3px}
+.plan.pro .savepill{background:rgba(255,255,255,.16);color:#fff}
 ul{list-style:none;padding:0;display:grid;gap:12px;margin-bottom:30px;font-size:15px}
 li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
 li svg{flex:none;margin-top:2px}
@@ -369,16 +372,22 @@ async function loadPackages(){
     grid.innerHTML='';
     data.packages.forEach(pkg=>{
       const card=document.createElement('div');
-      card.className='plan'+(pkg.products.length>1?' pro':'');
+      const featured=!!pkg.featured;
+      card.className='plan'+(featured?' pro':'');
       const names=pkg.products.map(x=>PRODUCT_NAMES[x]||x);
-      card.innerHTML=(pkg.products.length>1?'<span class="badge">Bundle</span>':'')+
+      const badgeText=pkg.badge||(pkg.products.length>1?'Bundle':'');
+      const compare=pkg.compare_price_bdt&&pkg.compare_price_bdt>pkg.price_bdt
+        ?'<span class="compare">'+Number(pkg.compare_price_bdt).toLocaleString()+'</span>'+
+         '<span class="savepill">Save '+Math.round((1-pkg.price_bdt/pkg.compare_price_bdt)*100)+'%</span>':'';
+      card.innerHTML=(badgeText?'<span class="badge"></span>':'')+
         '<h2></h2><p class="desc"></p><div class="amount">'+pkg.price_bdt.toLocaleString()+
-        ' <small>BDT</small></div><p class="per">'+pkg.days+' days · one-time payment, no auto-renew</p>'+
-        '<ul>'+names.map(n=>'<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="'+(pkg.products.length>1?'#2ee59d':'#00B368')+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'+n+' Premium</li>').join('')+'</ul>';
+        ' <small>BDT</small>'+compare+'</div><p class="per">'+pkg.days+' days · one-time payment, no auto-renew</p>'+
+        '<ul>'+names.map(n=>'<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="'+(featured?'#2ee59d':'#00B368')+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'+n+' Premium</li>').join('')+'</ul>';
+      if(badgeText)card.querySelector('.badge').textContent=badgeText;
       card.querySelector('h2').textContent=pkg.name;
-      card.querySelector('.desc').textContent=names.join(' + ')+' on one account.';
+      card.querySelector('.desc').textContent=pkg.description||(names.join(' + ')+' on one account.');
       const btn=document.createElement('button');
-      btn.className='btn'+(pkg.products.length>1?'':' ghost');
+      btn.className='btn'+(featured?'':' ghost');
       btn.type='button';
       btn.textContent='Buy — '+pkg.price_bdt.toLocaleString()+' BDT';
       btn.onclick=()=>buyPackage(pkg.id,btn);
