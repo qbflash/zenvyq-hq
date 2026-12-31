@@ -133,12 +133,12 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px}
 @keyframes scroll{to{transform:translateX(-50%)}}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .shot{border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 18px 40px rgba(11,31,42,.09);transition:.35s}
-.shot:hover{transform:translateY(-8px) rotate(-.5deg);box-shadow:0 32px 60px rgba(11,31,42,.16)}
-.shot img{width:100%;height:230px;object-fit:cover;object-position:top;transition:transform .6s}
-.shot:hover img{transform:scale(1.06)}
+.shot:hover{transform:translateY(-6px);box-shadow:0 32px 60px rgba(11,31,42,.16)}
+.shot img{width:100%;aspect-ratio:8/5;height:auto;object-fit:cover;display:block;transition:transform .6s}
+.shot:hover img{transform:scale(1.02)}
 .shot figcaption{padding:16px 18px;font-weight:600;font-size:14.5px}
 .shot figcaption span{display:block;color:var(--muted);font-weight:500;font-size:13px;margin-top:3px}
-@media(max-width:900px){.gallery{grid-template-columns:1fr 1fr}.shot img{height:170px}}
+@media(max-width:900px){.gallery{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.gallery{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 @media(max-width:900px){.show{grid-template-columns:1fr;gap:36px}.show.rev .visual{order:0}.path .wrap{grid-template-columns:1fr 1fr}.grid,.why{grid-template-columns:1fr}.price{grid-template-columns:1fr;padding:38px 28px}nav a:not(.btn){display:none}section{padding:64px 0}.mock-body{padding:28px 22px 34px}.visual{min-height:0;padding:24px}}
@@ -218,7 +218,7 @@ footer{border-top:1px solid var(--line);padding:54px 0 40px}
 </div>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap"><div class="sec-head center reveal"><span class="tag">Inside the products</span><h2>Real screens. Real products.</h2><p>A look inside the Zenvyq family — hover to explore.</p></div><div class="gallery"><figure class="shot reveal"><img loading="lazy" src="assets/browser-1.jpg" alt="Zenvyq Browser screenshot"><figcaption>Zenvyq Browser<span>Secure new tab</span></figcaption></figure><figure class="shot reveal"><img loading="lazy" src="assets/browser-2.jpg" alt="Downloads screenshot"><figcaption>Downloads<span>Turbo downloads</span></figcaption></figure><figure class="shot reveal"><img loading="lazy" src="assets/browser-3.jpg" alt="Browser menu screenshot"><figcaption>Browser menu<span>Every tool, one tap</span></figcaption></figure><figure class="shot reveal"><img loading="lazy" src="assets/zenfocus-1.jpg" alt="ZenFocus screenshot"><figcaption>ZenFocus<span>Focus dashboard</span></figcaption></figure><figure class="shot reveal"><img loading="lazy" src="assets/zenfocus-2.jpg" alt="ZenFocus Android screenshot"><figcaption>ZenFocus Android<span>Block apps offline</span></figcaption></figure><figure class="shot reveal"><img loading="lazy" src="assets/zenfocus-3.jpg" alt="Stay focused screenshot"><figcaption>Stay focused<span>Blocked, beautifully</span></figcaption></figure><figure class="shot reveal"><img loading="lazy" src="assets/zendrive-1.jpg" alt="ZenDrive screenshot"><figcaption>ZenDrive<span>Unlimited cloud drive</span></figcaption></figure></div></div></section><section class="alt"><div class="wrap">
+<section style="padding-top:0"><div class="wrap"><div class="sec-head center reveal"><span class="tag">Inside the products</span><h2>Real screens. Real products.</h2><p>Polished product screens from across the Zenvyq family.</p></div><div class="gallery"><figure class="shot reveal"><img loading="lazy" width="1600" height="1000" src="assets/mock-browser.jpg" alt="Zenvyq Browser"><figcaption>Zenvyq Browser<span>Secure new tab · Shield on</span></figcaption></figure><figure class="shot reveal"><img loading="lazy" width="1600" height="1000" src="assets/mock-downloads.jpg" alt="Turbo Downloads"><figcaption>Turbo Downloads<span>Multi-connection, maximum speed</span></figcaption></figure><figure class="shot reveal"><img loading="lazy" width="1600" height="1000" src="assets/mock-menu.jpg" alt="Browser Menu"><figcaption>Browser Menu<span>Every tool, one tap</span></figcaption></figure><figure class="shot reveal"><img loading="lazy" width="1600" height="1000" src="assets/mock-zenfocus.jpg" alt="ZenFocus"><figcaption>ZenFocus<span>Focus dashboard · Pomodoro 25/5</span></figcaption></figure><figure class="shot reveal"><img loading="lazy" width="1600" height="1000" src="assets/mock-phone.jpg" alt="ZenFocus Android"><figcaption>ZenFocus Android<span>Offline app blocking</span></figcaption></figure><figure class="shot reveal"><img loading="lazy" width="1600" height="1000" src="assets/mock-premium.jpg" alt="ZenFocus Premium"><figcaption>ZenFocus Premium<span>249 BDT/month · pay local</span></figcaption></figure></div></div></section><section class="alt"><div class="wrap">
 <div class="sec-head reveal"><span class="tag">More from Zenvyq</span><h2>Storage, sharing, talking, desktop.</h2>
 <p>The rest of the family — each one opens inside Zenvyq Browser as a built-in product, or on its own.</p></div>
 <div class="grid">
