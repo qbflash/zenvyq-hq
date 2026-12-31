@@ -1,0 +1,266 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pricing — ZenFocus Premium · Zenvyq International</title><meta name="description" content="ZenFocus Premium 249 BDT/month via PrantorPay (bKash, Nagad, Rocket). Log in, pay once, Premium on Windows, Android and Chrome."><link rel="icon" href="assets/zenvyq.png"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root{--green:#00B368;--mint:#E9FBF1;--navy:#0B1F2A;--muted:#5b6b73;--line:#e3eee8;--red:#d92d20}
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,sans-serif;color:var(--navy);background:#fff}
+h1,h2,h3{font-family:Poppins,sans-serif;font-weight:600;letter-spacing:-.02em}a{text-decoration:none;color:inherit}
+.wrap{max-width:1180px;margin:auto;padding:0 24px}
+header{position:sticky;top:14px;z-index:9;margin:14px auto;max-width:1180px;width:calc(100% - 32px);background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:10px 18px;display:flex;align-items:center;gap:12px}
+header img{width:36px;height:36px;border-radius:10px}nav{margin-left:auto;display:flex;gap:22px;font-size:14.5px;font-weight:500}
+.hero{background:radial-gradient(900px 480px at 85% -10%,#c9f5de,transparent 60%),#fff;padding:64px 0 10px;text-align:center}
+.tag{display:inline-block;background:var(--mint);color:var(--green);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+h1{font-size:clamp(38px,5.5vw,62px);line-height:1.05;margin:20px auto;max-width:820px}
+.sub{color:var(--muted);font-size:18px;line-height:1.6;max-width:700px;margin:auto}
+.toggle{display:inline-flex;background:var(--mint);border-radius:999px;padding:5px;margin:30px auto 0;gap:4px}
+.toggle button{border:none;background:transparent;font:600 14.5px Inter,sans-serif;color:var(--muted);padding:10px 22px;border-radius:999px;cursor:pointer}
+.toggle button.on{background:#fff;color:var(--navy);box-shadow:0 2px 10px rgba(11,31,42,.10)}
+.toggle .save{color:var(--green);font-weight:700}
+.plans{display:grid;grid-template-columns:1fr 1.08fr;gap:20px;max-width:920px;margin:36px auto 0;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:26px;padding:34px;background:#f6fbf8;display:flex;flex-direction:column}
+.plan.pro{background:linear-gradient(150deg,var(--navy),#063d2a);color:#fff;border:none;box-shadow:0 30px 70px rgba(11,31,42,.25);position:relative}
+.badge{position:absolute;top:-14px;left:34px;background:var(--green);color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.plan h2{font-size:22px}.plan .desc{color:var(--muted);margin:8px 0 22px;line-height:1.55;font-size:15px}
+.plan.pro .desc{color:rgba(255,255,255,.78)}
+.amount{font-family:Poppins,sans-serif;font-weight:600;font-size:52px;line-height:1}
+.amount small{font-size:16px;font-weight:500;color:var(--muted)}.plan.pro .amount small{color:rgba(255,255,255,.7)}
+.per{color:var(--muted);font-size:14px;margin:8px 0 24px}.plan.pro .per{color:rgba(255,255,255,.7)}
+ul{list-style:none;padding:0;display:grid;gap:12px;margin-bottom:30px;font-size:15px}
+li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+li svg{flex:none;margin-top:2px}
+.btn{display:block;text-align:center;background:var(--green);color:#fff;padding:15px 26px;border-radius:999px;font-weight:600;border:none;font:600 16px Inter,sans-serif;cursor:pointer;width:100%;margin-top:auto;transition:transform .15s,opacity .15s}
+.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.55;cursor:wait;transform:none}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.paynote{text-align:center;color:var(--muted);font-size:14px;margin:20px auto 0}
+.account{max-width:920px;margin:26px auto 70px;border:1px solid var(--line);border-radius:26px;padding:34px;background:#fff;box-shadow:0 18px 50px rgba(11,31,42,.07)}
+.account h2{font-size:24px}.account .desc{color:var(--muted);margin:8px 0 24px;line-height:1.55}
+.tabs{display:inline-flex;background:var(--mint);border-radius:999px;padding:5px;gap:4px;margin-bottom:22px}
+.tabs button{border:none;background:transparent;font:600 14.5px Inter,sans-serif;color:var(--muted);padding:10px 24px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--navy);box-shadow:0 2px 10px rgba(11,31,42,.10)}
+form{display:grid;gap:14px;max-width:460px}
+label{font-size:14px;font-weight:600;display:grid;gap:7px}
+input{font:400 16px Inter,sans-serif;color:var(--navy);background:#f6fbf8;border:none;outline:none;box-shadow:none;appearance:none;-webkit-appearance:none;border-radius:999px;padding:15px 20px;width:100%}
+input:focus{box-shadow:0 0 0 3px rgba(0,179,104,.35)}
+.msg{display:none;border-radius:16px;padding:14px 18px;font-size:14.5px;line-height:1.5}
+.msg.err{display:block;background:#fef3f2;color:var(--red)}
+.msg.ok{display:block;background:var(--mint);color:#05603a}
+.status{display:none;align-items:center;gap:16px;flex-wrap:wrap}
+.status.show{display:flex}
+.avatar{width:54px;height:54px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:600 22px Poppins,sans-serif}
+.status .who{font-weight:600;font-size:17px}.status .planline{color:var(--muted);font-size:14.5px;margin-top:3px}
+.pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:var(--mint);color:#05603a;vertical-align:2px;margin-left:8px}
+.pill.free{background:#eef2f4;color:var(--muted)}
+.status .spacer{flex:1}
+.btn.small{width:auto;padding:12px 22px;font-size:14.5px;margin:0}
+.faq{max-width:820px;margin:0 auto 80px;display:grid;gap:14px}
+.faq h2{text-align:center;font-size:30px;margin-bottom:14px}
+.faq .card{background:#f6fbf8;border:1px solid var(--line);border-radius:20px;padding:24px 28px}
+.faq h3{font-size:16.5px;margin-bottom:8px}.faq p{color:var(--muted);line-height:1.6;font-size:15px}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;gap:22px;flex-wrap:wrap}footer a:hover{color:var(--green)}
+@media(max-width:800px){nav a:not(:last-child){display:none}.plans{grid-template-columns:1fr}.account,.plan{padding:26px}}
+</style></head><body>
+<header><a href="index.html" style="display:flex;gap:12px;align-items:center"><img src="assets/zenvyq.png" alt="Zenvyq"><strong>Zenvyq</strong></a><nav><a href="index.html#products">Products</a><a href="browser.html">Browser</a><a href="zenfocus.html">ZenFocus</a><a href="pricing.html">Pricing</a></nav></header>
+
+<section class="hero"><div class="wrap">
+<span class="tag">ZenFocus Premium</span>
+<h1>One account. Premium everywhere.</h1>
+<p class="sub">Log in, pay with bKash, Nagad or Rocket through PrantorPay — Premium unlocks on Windows, Android and Chrome. No auto-renew, no card needed.</p>
+<div class="toggle" role="tablist" aria-label="Billing period">
+<button id="tMonthly" class="on" type="button">Monthly</button>
+<button id="tYearly" type="button">Yearly <span class="save">save 16%</span></button>
+</div>
+
+<div class="plans">
+<div class="plan">
+<h2>Free</h2><p class="desc">Start focusing today, no account needed.</p>
+<div class="amount">0 <small>BDT</small></div><p class="per">forever</p>
+<ul>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#00B368" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Block up to 10 websites</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#00B368" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Block up to 3 apps (Windows &amp; Android)</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#00B368" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pomodoro study timer (25/5)</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#00B368" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Offline app blocking on Android</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#00B368" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Blocked-attempt counter</li>
+</ul>
+<a class="btn ghost" href="zenfocus.html">Get ZenFocus free</a>
+</div>
+
+<div class="plan pro">
+<span class="badge">Most popular</span>
+<h2>Premium</h2><p class="desc">Everything unlocked, synced on every device.</p>
+<div class="amount"><span id="price">249</span> <small>BDT</small></div><p class="per" id="per">per month · one-time payment, no auto-renew</p>
+<ul>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#2ee59d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlimited blocked websites &amp; apps</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#2ee59d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Family Safe adult-site filtering</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#2ee59d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Strict mode &amp; schedules</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#2ee59d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sync: one account, Premium &amp; blocklist everywhere</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#2ee59d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>PDF invoice by email</li>
+</ul>
+<button class="btn" id="buyBtn" type="button">Buy Premium — 249 BDT</button>
+</div>
+</div>
+<p class="paynote">Secure checkout by PrantorPay · bKash / Nagad / Rocket · Premium activates automatically after payment</p>
+</div></section>
+
+<section class="wrap"><div class="account" id="account">
+<h2>Your ZenFocus account</h2>
+<p class="desc" id="accountDesc">Log in with the same account you use in the ZenFocus app, then buy Premium above. New here? Create a free account first.</p>
+
+<div class="status" id="statusBox">
+<div class="avatar" id="avatar">Z</div>
+<div><div class="who"><span id="whoEmail"></span><span class="pill" id="planPill">Free</span></div>
+<div class="planline" id="planLine"></div></div>
+<div class="spacer"></div>
+<button class="btn ghost small" id="logoutBtn" type="button">Log out</button>
+</div>
+
+<div id="authBox">
+<div class="tabs">
+<button id="tabLogin" class="on" type="button">Log in</button>
+<button id="tabSignup" type="button">Create account</button>
+</div>
+<form id="authForm" novalidate>
+<label>Email<input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+<label>Password<input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" required></label>
+<div class="msg" id="msg" role="alert"></div>
+<button class="btn" id="authBtn" type="submit">Log in</button>
+</form>
+</div>
+<div class="msg" id="buyMsg" role="alert" style="margin-top:18px"></div>
+</div></section>
+
+<section class="wrap"><div class="faq">
+<h2>Questions</h2>
+<div class="card"><h3>How do I pay?</h3><p>Log in above, tap Buy Premium, and PrantorPay opens a secure checkout where you can pay with bKash, Nagad or Rocket. It is a one-time payment for the period you choose — nothing auto-renews.</p></div>
+<div class="card"><h3>Where does Premium work?</h3><p>Everywhere you sign in with the same account: the Windows app, the Android app and the Chrome extension. Pay once, unlock everywhere.</p></div>
+<div class="card"><h3>When does Premium start?</h3><p>Automatically, right after payment is confirmed. You will also get an order email with a PDF invoice. If the app still shows Free, tap Sync in the app.</p></div>
+<div class="card"><h3>Can I extend before it expires?</h3><p>Yes — buying again adds 30 days (monthly) or 365 days (yearly) on top of your remaining time.</p></div>
+</div></section>
+
+<footer><div class="wrap">
+<span>© Zenvyq International</span>
+<a href="index.html">Home</a><a href="zenfocus.html">ZenFocus</a><a href="browser.html">Browser</a>
+<a href="https://zenvyqbrowser.info.mp/privacy.html">Privacy</a>
+<a href="https://zenvyqbrowser.info.mp/terms.html">Terms</a>
+<a href="https://zenvyqbrowser.info.mp/refund.html">Refund</a>
+<a href="mailto:hello@alfishahor.pro.bd">hello@alfishahor.pro.bd</a>
+</div></footer>
+
+<script>
+const API='https://zenfocus-api.md-alfishahor999.workers.dev';
+const $=id=>document.getElementById(id);
+let plan='monthly', mode='login', user=null;
+const token=()=>localStorage.getItem('zenfocus_token')||'';
+
+function setPlan(p){
+  plan=p;
+  $('tMonthly').classList.toggle('on',p==='monthly');
+  $('tYearly').classList.toggle('on',p==='yearly');
+  $('price').textContent=p==='monthly'?'249':'2,499';
+  $('per').textContent=p==='monthly'?'per month · one-time payment, no auto-renew':'per year · one-time payment, no auto-renew';
+  $('buyBtn').textContent='Buy Premium — '+(p==='monthly'?'249':'2,499')+' BDT';
+}
+$('tMonthly').onclick=()=>setPlan('monthly');
+$('tYearly').onclick=()=>setPlan('yearly');
+
+function setMode(m){
+  mode=m;
+  $('tabLogin').classList.toggle('on',m==='login');
+  $('tabSignup').classList.toggle('on',m==='signup');
+  $('authBtn').textContent=m==='login'?'Log in':'Create free account';
+  $('password').autocomplete=m==='login'?'current-password':'new-password';
+  showMsg('');
+}
+$('tabLogin').onclick=()=>setMode('login');
+$('tabSignup').onclick=()=>setMode('signup');
+
+function showMsg(text,ok){
+  const m=$('msg'); m.textContent=text||'';
+  m.className='msg'+(text?(ok?' ok':' err'):'');
+}
+function showBuyMsg(text,ok){
+  const m=$('buyMsg'); m.textContent=text||'';
+  m.className='msg'+(text?(ok?' ok':' err'):'');
+}
+
+function renderUser(){
+  const loggedIn=!!user;
+  $('authBox').style.display=loggedIn?'none':'block';
+  $('statusBox').classList.toggle('show',loggedIn);
+  if(!loggedIn){
+    $('accountDesc').textContent='Log in with the same account you use in the ZenFocus app, then buy Premium above. New here? Create a free account first.';
+    return;
+  }
+  $('accountDesc').textContent='You are logged in. Buy Premium above and it unlocks on every device with this account.';
+  $('whoEmail').textContent=user.email;
+  $('avatar').textContent=(user.email[0]||'Z').toUpperCase();
+  const premium=user.plan==='premium';
+  const pill=$('planPill');
+  pill.textContent=premium?'Premium':'Free';
+  pill.classList.toggle('free',!premium);
+  $('planLine').textContent=premium
+    ?(user.premium_until?'Premium until '+new Date(user.premium_until).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'Premium active')
+    :'Free plan — upgrade to unlock everything.';
+}
+
+async function api(path,opts={}){
+  const r=await fetch(API+path,{...opts,headers:{'content-type':'application/json',
+    ...(token()?{authorization:'Bearer '+token()}:{}),...(opts.headers||{})}});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(data.error||'Something went wrong. Try again.');
+  return data;
+}
+
+async function loadMe(){
+  if(!token()){renderUser();return;}
+  try{ user=await api('/api/me'); }
+  catch(e){ localStorage.removeItem('zenfocus_token'); user=null; }
+  renderUser();
+}
+
+$('authForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const email=$('email').value.trim(), password=$('password').value;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showMsg('Enter a valid email.');return;}
+  if(password.length<8){showMsg('Password must be at least 8 characters.');return;}
+  const btn=$('authBtn'); btn.disabled=true;
+  btn.textContent=mode==='login'?'Logging in…':'Creating account…';
+  try{
+    const data=await api('/api/auth/'+mode,{method:'POST',body:JSON.stringify({email,password})});
+    localStorage.setItem('zenfocus_token',data.token);
+    user={email:data.email,plan:data.plan,premium_until:data.premium_until};
+    $('password').value='';
+    renderUser();
+    showBuyMsg(mode==='signup'?'Account created. Now tap Buy Premium above.':'Logged in. Tap Buy Premium above when ready.',true);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }catch(err){ showMsg(err.message); }
+  finally{ btn.disabled=false; btn.textContent=mode==='login'?'Log in':'Create free account'; }
+});
+
+$('logoutBtn').onclick=()=>{
+  localStorage.removeItem('zenfocus_token'); user=null;
+  showBuyMsg(''); renderUser();
+};
+
+$('buyBtn').onclick=async()=>{
+  if(!user){
+    document.getElementById('account').scrollIntoView({behavior:'smooth'});
+    showMsg('Log in first, then tap Buy Premium.');
+    setTimeout(()=>$('email').focus(),500);
+    return;
+  }
+  const btn=$('buyBtn'); btn.disabled=true; btn.textContent='Opening secure checkout…';
+  showBuyMsg('');
+  try{
+    const data=await api('/api/billing/prantorpay/checkout',
+      {method:'POST',body:JSON.stringify({plan})});
+    if(!data.payment_url) throw new Error('Checkout did not return a payment link. Try again.');
+    location.href=data.payment_url;
+  }catch(err){
+    if(/log in/i.test(err.message)){ localStorage.removeItem('zenfocus_token'); user=null; renderUser(); }
+    showBuyMsg(err.message);
+    btn.disabled=false; setPlan(plan);
+    document.getElementById('account').scrollIntoView({behavior:'smooth'});
+  }
+};
+
+loadMe();
+</script>
+</body></html>
